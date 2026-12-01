@@ -1,23 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Gold Heart Construction | Premium Remodeling in Palm Beach County",
+  title: "Gold Heart Construction | Remodeling in Palm Beach County",
   description:
-    "Transform your space with Gold Heart Construction. Expert remodeling services in West Palm Beach including tile, drywall, painting, carpentry, countertops, and hardscapes.",
+    "Remodeling contractor based in West Palm Beach since 2014. Tile and stone, drywall, painting, carpentry, countertops, and hardscapes across Palm Beach County.",
   keywords: [
     "remodeling",
     "construction",
@@ -31,8 +26,8 @@ export const metadata: Metadata = {
     "hardscapes",
   ],
   openGraph: {
-    title: "Gold Heart Construction | Premium Remodeling",
-    description: "Expert remodeling services in Palm Beach County",
+    title: "Gold Heart Construction",
+    description: "Remodeling contractor serving Palm Beach County since 2014.",
     type: "website",
   },
 };
@@ -41,6 +36,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#16120e",
 };
 
 export default function RootLayout({
@@ -50,12 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body
-        className={`${playfair.variable} ${dmSans.variable} antialiased`}
-      >
-        <div className="grain-overlay" aria-hidden="true" />
-        {children}
-      </body>
+      <body className={`${archivo.variable} antialiased`}>{children}</body>
     </html>
   );
 }
